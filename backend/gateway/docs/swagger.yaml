@@ -1,0 +1,212 @@
+definitions:
+  handler.UpdateThreadCategoryRequest:
+    properties:
+      category:
+        type: string
+    required:
+    - category
+    type: object
+  types.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  types.SuccessResponse:
+    properties:
+      message:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /admin/user/report:
+    post:
+      consumes:
+      - application/json
+      description: Create a report for a user
+      parameters:
+      - description: Target User ID
+        in: body
+        name: targetId
+        required: true
+        schema:
+          type: string
+      - description: Reason for reporting
+        in: body
+        name: reason
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Create a user report
+      tags:
+      - Admin
+  /admin/user/report/{reportId}/approve:
+    post:
+      consumes:
+      - application/json
+      description: Approve a user report and ban the reported user
+      parameters:
+      - description: Report ID
+        in: path
+        name: reportId
+        required: true
+        type: string
+      - description: Reporter User ID
+        in: formData
+        name: reporterId
+        required: true
+        type: string
+      - description: Reported User ID
+        in: formData
+        name: reportedId
+        required: true
+        type: string
+      - description: Reason for approving the report
+        in: formData
+        name: reason
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Approve a user report
+      tags:
+      - Admin
+  /admin/user/reports:
+    get:
+      description: Get all user reports
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Get user reports
+      tags:
+      - Admin
+  /thread/categories:
+    post:
+      consumes:
+      - application/json
+      description: Create a new thread category
+      parameters:
+      - description: Category name
+        in: body
+        name: category
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Create a new thread category
+      tags:
+      - Thread
+  /thread/categories/{categoryId}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a thread category
+      parameters:
+      - description: Category ID
+        in: path
+        name: categoryId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Delete a thread category
+      tags:
+      - Thread
+    put:
+      consumes:
+      - application/json
+      description: Update a thread category
+      parameters:
+      - description: Category ID
+        in: path
+        name: categoryId
+        required: true
+        type: string
+      - description: Category name
+        in: body
+        name: category
+        required: true
+        schema:
+          $ref: '#/definitions/handler.UpdateThreadCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/types.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/types.ErrorResponse'
+      summary: Update a thread category
+      tags:
+      - Thread
+swagger: "2.0"

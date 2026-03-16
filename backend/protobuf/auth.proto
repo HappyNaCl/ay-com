@@ -1,0 +1,195 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/auth";
+
+// import "google/protobuf/timestamp.proto";
+
+service AuthService {
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    rpc GetQuestion(QuestionRequest) returns (QuestionResponse);
+    rpc CreateOTP(CreateOTPRequest) returns (CreateOTPResponse);
+    rpc VerifyOTP(VerifyOTPRequest) returns (VerifyOTPResponse);
+    rpc VerifyRecaptcha(VerifyRecaptchaRequest) returns (VerifyRecaptchaResponse);
+    rpc Login(LoginRequest) returns (LoginResponse);
+    rpc Refresh(RefreshRequest) returns (RefreshResponse);
+    rpc Logout(LogoutRequest) returns (LogoutResponse);
+    rpc IsEmailExist(IsEmailExistRequest) returns (IsEmailExistResponse);
+    rpc GetQuestionByEmail(GetQuesitonByEmailRequest) returns (GetQuestionByEmailResponse);
+    rpc VerifyAnswer(VerifyAnswerRequest) returns (VerifyAnswerResponse);
+    rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+    rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordResponse);
+
+    rpc BanUser(BanUserRequest) returns (BanUserResponse);
+    rpc UnbanUser(UnbanUserRequest) returns (UnbanUserResponse);
+    rpc GetAllCredentials(GetAllCredentialsRequest) returns (GetAllCredentialsResponse);
+
+    rpc DeactivateAccount(DeactivateAccountRequest) returns (DeactivateAccountResponse);
+}
+
+message DeactivateAccountRequest {
+    string email = 1;
+}
+message DeactivateAccountResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message BanUserRequest {
+    string email = 1;
+}
+message BanUserResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message UnbanUserRequest {
+    string email = 1;
+}
+message UnbanUserResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetAllCredentialsRequest {}
+
+message Credential {
+    string email = 1;
+    bool is_banned = 2; 
+}
+
+message GetAllCredentialsResponse {
+    repeated Credential credentials = 1;
+}
+
+message RegisterRequest {
+    string name = 1;
+    string username = 2;
+    string password = 3;
+    string confirm_password = 4;
+    string email = 5;
+    string avatar_extension = 6;
+    string banner_extension = 7;
+    int64 date_of_birth = 8;
+    string gender = 9;
+    int32 question_id = 10;
+    string answer = 11;
+    bytes avatar = 13;
+    bytes banner = 14;
+    string avatar_content_type = 15;
+    string banner_content_type = 16;
+}
+
+message RegisterResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message Question {
+    int32 id = 1;
+    string question = 2;
+}
+
+message QuestionRequest {
+
+}
+
+message QuestionResponse {
+    repeated Question questions = 1;
+}
+
+message CreateOTPRequest {
+    string email = 1;
+}
+
+message CreateOTPResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message VerifyOTPRequest {
+    string email = 1;
+    string otp = 2;
+}
+
+message VerifyOTPResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message VerifyRecaptchaRequest {
+    string message = 1;
+}
+
+message VerifyRecaptchaResponse {
+    bool success = 1;
+}
+
+message LoginRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    string status = 1;
+    string accessToken = 2;
+    string refreshToken = 3;
+}
+
+message RefreshRequest {
+    string refresh_token = 1;
+}
+
+message RefreshResponse {
+    string status = 1;
+    string access_token = 2;
+    string refresh_token = 3;
+}
+
+message LogoutRequest {
+    string email = 1;
+}
+
+message LogoutResponse {
+    bool status = 1;
+}
+
+message IsEmailExistRequest {
+    string email = 1;
+}
+message IsEmailExistResponse {
+    bool exist = 1;
+}
+message GetQuesitonByEmailRequest {
+    string email = 1;
+}
+message GetQuestionByEmailResponse {
+    Question question = 1;
+}
+message VerifyAnswerRequest {
+    string email = 1;
+    string answer = 2;
+}
+message VerifyAnswerResponse {
+    bool success = 1;
+    string message = 2;
+}
+message ChangePasswordRequest {
+    string email = 1;
+    string password = 2;
+    string answer = 3;
+}
+message ChangePasswordResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message UpdatePasswordRequest {
+    string email = 1;
+    string password = 2;
+    string new_password = 3;
+}
+
+message UpdatePasswordResponse {
+    bool success = 1;
+    string message = 2;
+}

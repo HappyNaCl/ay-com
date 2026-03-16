@@ -1,0 +1,170 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/admin";
+
+service AdminService {
+    rpc GetPremiumRequests(GetPremiumRequestsRequest) returns (GetPremiumRequestsResponse);
+    rpc ApprovePremiumRequest(ApprovePremiumRequestRequest) returns (ApprovePremiumRequestResponse);
+    rpc RejectPremiumRequest(RejectPremiumRequestRequest) returns (RejectPremiumRequestResponse);
+    rpc CreatePremiumRequest(CreatePremiumRequestRequest) returns (CreatePremiumRequestResponse);
+    rpc HasRequestGoing(HasRequestGoingRequest) returns (HasRequestGoingResponse);
+
+    rpc CreateUserReport(CreateUserReportRequest) returns (CreateUserReportResponse);
+    rpc GetUserReports(GetUserReportsRequest) returns (GetUserReportsResponse);
+    rpc ApproveUserReport(ApproveUserReportRequest) returns (ApproveUserReportResponse);
+    rpc RejectUserReport(RejectUserReportRequest) returns (RejectUserReportResponse);
+
+    rpc SendNewsletter(SendNewsletterRequest) returns (SendNewsletterResponse);
+    rpc GetCommunityRequests(GetCommunityRequestsRequest) returns (GetCommunityRequestsResponse);
+    rpc CreateCommunityRequest(CreateCommunityRequestRequest) returns (CreateCommunityRequestResponse);
+    rpc ApproveCommunityRequest(ApproveCommunityRequestRequest) returns (ApproveCommunityRequestResponse);
+    rpc RejectCommunityRequest(RejectCommunityRequestRequest) returns (RejectCommunityRequestResponse);
+}
+
+message CommunityRequest {
+    string id = 1;
+    string name = 2;
+    string category_id = 3;
+    string description = 4;
+    string logo_url = 5;
+    string banner_url = 6;
+    string rules = 7;
+    string status = 8; // "pending", "approved", "declined"
+}
+
+message GetCommunityRequestsRequest {}
+
+message GetCommunityRequestsResponse {
+    repeated CommunityRequest community_requests = 1;
+}
+
+message CreateCommunityRequestRequest {
+    string id = 1;
+    string name = 2;
+    string category_id = 3;
+    string description = 4;
+    string logo_url = 5;
+    string banner_url = 6;
+    string rules = 7;
+}
+
+message ApproveCommunityRequestRequest {
+    string id = 1;
+    string message = 2;
+}
+message RejectCommunityRequestRequest {
+    string id = 1;
+    string message = 2;
+}
+message ApproveCommunityRequestResponse {
+    CommunityRequest community_request = 1;
+}
+message CreateCommunityRequestResponse {
+    string message = 1;
+}
+message RejectCommunityRequestResponse {
+    string message = 1;
+}
+
+message SendNewsletterRequest {
+    string content = 1;
+    repeated string emails = 2;
+}
+
+message SendNewsletterResponse {
+    string message = 1;
+}
+
+message PremiumRequest {
+    string id = 1;
+    string user_id = 2;
+    string identity_card = 3;
+    string reason = 4;
+    string photo_url = 5;
+    string status = 6;
+}
+
+message UserReport{
+    string id = 1;
+    string user_id = 2;
+    string reporter_id = 3;
+    string reason = 4;
+    string status = 5;
+}
+
+message ApproveUserReportRequest {
+    string report_id = 1;
+    string reported_email = 2;
+    string reporter_email = 3;
+    string reported_name = 4;
+    string reporter_name = 5;
+    string reason = 6;
+}
+message ApproveUserReportResponse {
+    string message = 1;
+}
+message RejectUserReportRequest {
+    string report_id = 1;
+    string reported_email = 2;
+    string reporter_email = 3;
+    string reported_name = 4;
+    string reporter_name = 5;
+    string reason = 6;
+}
+message RejectUserReportResponse {
+    string message = 1;
+}
+
+message CreateUserReportRequest {
+    string user_id = 1;
+    string reporter_id = 2;
+    string reason = 3;
+}
+
+message CreateUserReportResponse {
+    UserReport user_report = 1;
+}
+
+message GetUserReportsRequest {}
+
+message GetUserReportsResponse {
+    repeated UserReport user_reports = 1;
+}
+
+message HasRequestGoingRequest {
+    string user_id = 1;
+}   
+
+message HasRequestGoingResponse {
+    bool status = 1;
+}
+
+message GetPremiumRequestsRequest {}
+
+message GetPremiumRequestsResponse {
+    repeated PremiumRequest premium_requests = 1;
+}
+
+message ApprovePremiumRequestRequest {
+    string id = 1;
+}
+
+message ApprovePremiumRequestResponse {
+    string user_id = 1;
+}
+
+message RejectPremiumRequestRequest {
+    string id = 1;
+}
+message RejectPremiumRequestResponse {
+    string message = 1;
+}
+message CreatePremiumRequestRequest {
+    string user_id = 1;
+    string identity_card = 4;
+    string reason = 5;
+    string photo_url = 6;
+}
+message CreatePremiumRequestResponse {
+    PremiumRequest premium_request = 1;
+}

@@ -1,0 +1,275 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tpa-postgres
+    environment:
+      POSTGRES_USER: tpa
+      POSTGRES_PASSWORD: tpatpatpa
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - network
+
+  redis:
+    image: redis:latest
+    container_name: tpa-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    networks:
+      - network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: tpa-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: tpa
+      RABBITMQ_DEFAULT_PASS: tpatpatpa
+    networks:
+      - network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "-u",
+          "tpa:tpatpatpa",
+          "http://localhost:15672/api/health/checks/alarms",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  supabase-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: supabase
+    container_name: tpa-supabase-service
+    command: ["sh", "-c", "sleep 20 && ./supabase"]
+    env_file:
+      - ./backend/.env
+    ports:
+      - "${SUPABASE_SERVICE_PORT}:${SUPABASE_SERVICE_PORT}"
+    networks:
+      - network
+
+  mail-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: mail
+    container_name: tpa-mail-service
+    command: ["sh", "-c", "sleep 20 && ./mail"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - rabbitmq
+
+  auth-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: auth
+    container_name: tpa-auth-service
+    command: ["sh", "-c", "sleep 20 && ./auth"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+      - user-service
+      - supabase-service
+      - mail-service
+
+  interaction-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: interaction
+    container_name: tpa-interaction-service
+    command: ["sh", "-c", "sleep 20 && ./interaction"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+
+  message-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: message
+    container_name: tpa-message-service
+    command: ["sh", "-c", "sleep 20 && ./message"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+      - supabase-service
+
+  notification-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: notif
+    container_name: tpa-notification-service
+    command: ["sh", "-c", "sleep 20 && ./notif"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+      - user-service
+
+  thread-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: thread
+    container_name: tpa-thread-service
+    command: ["sh", "-c", "sleep 20 && ./thread"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+      - supabase-service
+
+  user-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: users
+    container_name: tpa-user-service
+    command: ["sh", "-c", "sleep 20 && ./users"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - postgres
+      - redis
+
+  admin-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: admin
+    container_name: tpa-admin-service
+    command: ["sh", "-c", "sleep 20 && ./admin"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - user-service
+      - auth-service
+
+  community-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        SERVICE: community
+    container_name: tpa-community-service
+    command: ["sh", "-c", "sleep 20 && ./community"]
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - user-service
+
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.gateway
+    container_name: tpa-gateway
+    command: ["./gateway"]
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    networks:
+      - network
+    depends_on:
+      - user-service
+      - auth-service
+      - interaction-service
+      - message-service
+      - notification-service
+      - thread-service
+      - supabase-service
+      - mail-service
+      - admin-service
+      - community-service
+
+  ai-service:
+    build:
+      context: ./backend/services/ai
+      dockerfile: Dockerfile
+    command: ["python", "main.py"]
+    ports:
+      - "8032:8032"
+    container_name: tpa-ai-service
+    networks:
+      - network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tpa-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  network:
+    driver: bridge

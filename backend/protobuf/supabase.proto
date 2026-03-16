@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/supabase";
+
+service SupabaseService {
+    rpc UploadImage(UploadImageRequest) returns (UploadImageResponse);
+    rpc DeleteImage(DeleteImageRequest) returns (DeleteImageResponse);
+}
+
+message UploadImageRequest {
+    bytes file_data = 1;       
+    string file_name = 2;      
+    string content_type = 3;   
+    string folder_path = 4;    
+}
+
+message UploadImageResponse {
+    string public_url = 1;       
+}
+
+message DeleteImageRequest {
+    string url = 1; 
+}
+
+message DeleteImageResponse {
+    bool success = 1;         
+}

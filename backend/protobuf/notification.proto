@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/notification";
+
+service NotificationService {
+    rpc GetUserNotifications(GetUserNotificationsRequest) returns (GetUserNotificationsResponse);
+
+    rpc GetNotificationPreference(GetNotificationPreferenceRequest) returns (GetNotificationPreferenceResponse);
+    rpc SetNotificationPreference(SetNotificationPreferenceRequest) returns (SetNotificationPreferenceResponse);
+}
+
+message GetNotificationPreferenceRequest {
+    string email = 1;
+}
+message GetNotificationPreferenceResponse {
+    bool follow_notification = 1;
+    bool like_notification = 2;
+    bool repost_notification = 3;
+    bool community_notification = 4;
+    bool mentions_notification = 5;
+}
+
+message SetNotificationPreferenceRequest {
+    string email = 1;
+    bool follow_notification = 2;
+    bool like_notification = 3;
+    bool repost_notification = 4;
+    bool community_notification = 5;
+    bool mentions_notification = 6;
+}
+message SetNotificationPreferenceResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetUserNotificationsRequest{
+    string user_id = 1;
+}
+
+message GetUserNotificationsResponse{
+    repeated Notification notifications = 1;
+}
+
+message Notification {
+    string id = 1;
+    string recipient_id = 2;
+    string type = 3;
+    string actor_id = 4;
+    string thread_id = 5;
+    int64 created_at = 6;
+  }

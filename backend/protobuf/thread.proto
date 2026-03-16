@@ -1,0 +1,239 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/thread";
+
+service ThreadService {
+    rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse);
+    rpc GetThreadCategories(GetThreadCategoriesRequest) returns (GetThreadCategoriesResponse);
+    rpc GetGlobalThread(GetGlobalThreadRequest) returns (GetGlobalThreadResponse);
+    rpc GetFollowingThread(GetFollowingThreadRequest) returns (GetFollowingThreadResponse);
+    rpc GetThreadInfoById(GetThreadInfoByIdRequest) returns (GetThreadInfoByIdResponse);
+    rpc GetThreadDetails(GetThreadDetailsRequest) returns (GetThreadDetailsResponse);
+    rpc GetUserThreads(GetUserThreadsRequest) returns (GetUserThreadsResponse);
+    rpc GetUserReplies(GetUserThreadsRequest) returns (GetUserThreadsResponse);
+    rpc GetThreadByIds(GetThreadByIdsRequest) returns (GetThreadByIdsResponse);
+    rpc GetUserMedia(GetUserMediaRequest) returns (GetUserMediaResponse);
+    rpc GetTopTags(GetTopTagsRequest) returns (GetTopTagsResponse);
+    rpc GetTagRelatedThread(GetTagRelatedThreadRequest) returns (GetTagRelatedThreadResponse);
+    rpc SearchRelatedThread(SearchRelatedThreadRequest) returns (SearchRelatedThreadResponse);
+    rpc SearchRelatedMedia(SearchRelatedMediaRequest) returns (SearchRelatedMediaResponse);
+    rpc PinThread(PinThreadRequest) returns (PinThreadResponse);
+    rpc UnpinThread(UnpinThreadRequest) returns (UnpinThreadResponse);
+    rpc DeleteThread(DeleteThreadRequest) returns (DeleteThreadResponse);  
+
+    rpc CreateThreadCategory(CreateThreadCategoryRequest) returns (CreateThreadCategoryResponse);
+    rpc DeleteThreadCategory(DeleteThreadCategoryRequest) returns (DeleteThreadCategoryResponse);
+    rpc UpdateThreadCategory(UpdateThreadCategoryRequest) returns (UpdateThreadCategoryResponse);
+}
+
+message CreateThreadCategoryRequest {
+    string category = 1;
+}
+
+message CreateThreadCategoryResponse {
+    string id = 1;
+    string category = 2;
+}
+
+message DeleteThreadCategoryRequest {
+    string id = 1;
+}
+message DeleteThreadCategoryResponse {
+    string message = 1;
+}
+
+message UpdateThreadCategoryRequest {
+    string id = 1;
+    string category = 2;
+}
+message UpdateThreadCategoryResponse {
+    string id = 1;
+    string category = 2;
+}
+
+message DeleteThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+
+message DeleteThreadResponse {}
+
+message PinThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message PinThreadResponse {}
+
+message UnpinThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message UnpinThreadResponse {}
+
+message SearchRelatedMediaRequest{
+    string query = 1;
+    int32 limit = 2;
+    int32 page = 3;
+}
+
+message SearchRelatedMediaResponse{
+    int32 limit = 1;
+    int32 page = 2;
+    int32 total_rows = 3;
+    int32 total_pages = 4;
+    repeated ThreadMedia media = 5;
+}
+
+message Tag{
+    string name = 1;
+    int64 count = 2;
+}
+
+message SearchRelatedThreadRequest{
+    string query = 1;
+    bool sorted = 2;
+    repeated string categories = 3;
+}
+
+message SearchRelatedThreadResponse{
+    repeated Thread threads = 1;
+}
+
+message GetTopTagsRequest {
+    int64 num = 1;
+}
+
+message GetTopTagsResponse {
+    repeated Tag tags = 1;
+}
+
+message CreateThreadRequest { 
+    string user_id = 1;   
+    optional string community_id = 2;  
+    string content = 3;
+    string audience = 4;
+    repeated string categories = 5;     
+    optional string replying_to = 6;
+    repeated MediaInput medias = 7;
+    optional int64 scheduled_at = 8;
+}
+
+message MediaInput {
+    string file_name = 1;
+    string content_type = 2; 
+    bytes  data       = 3;
+}
+
+message CreateThreadResponse {
+    bool status = 1;
+    Thread thread = 2 [json_name = "data"];
+}
+
+message GetThreadCategoriesRequest {}
+
+message GetThreadCategoriesResponse {
+    repeated ThreadCategories categories = 1;
+}
+
+message ThreadCategories {
+    string id = 1;
+    string category = 2;
+}
+
+message GetFollowingThreadRequest {
+    int32 limit = 1;
+    int32 page = 2;
+    repeated string follower_ids = 3;
+}
+
+message GetFollowingThreadResponse {
+    int32 limit = 1;
+    int32 page = 2;
+    int32 total_rows = 3;
+    int32 total_pages = 4;
+    repeated Thread threads = 5;
+}
+
+message GetGlobalThreadRequest {
+    int32 limit = 1;
+    int32 page = 2;
+}
+
+message GetGlobalThreadResponse {
+    int32 limit = 1;
+    int32 page = 2;
+    int32 total_rows = 3;
+    int32 total_pages = 4;
+    repeated Thread threads = 5;
+}
+
+message Thread {
+    string id = 1;
+    string user_id = 2;
+    string content = 3;
+    repeated ThreadMedia media = 4;
+    repeated string categories = 5;
+    int64 created_at = 6 [json_name = "createdAt"];
+    string audience = 9;
+    string replying_to = 10 [json_name = "replyingTo"];
+    bool is_pinned = 11 [json_name = "isPinned"];
+}
+
+message ThreadMedia {
+    string id = 1;
+    string thread_id = 2;
+    string url = 3;
+    string media_type = 4 [json_name = "mediaType"];
+}
+
+message GetThreadInfoByIdRequest {
+    string thread_id = 1;
+}
+
+message GetThreadInfoByIdResponse {
+    string id = 1;
+    string user_id = 2;
+    string content = 3;
+}
+
+message GetThreadDetailsRequest {
+    string thread_id = 1;
+}
+
+message GetThreadDetailsResponse {
+    Thread thread = 1;
+    repeated Thread replies = 2;
+}
+
+message GetUserThreadsRequest {
+    string user_id = 1;
+}
+
+message GetUserThreadsResponse {
+    repeated Thread threads = 1;
+}
+
+message GetThreadByIdsRequest {
+    repeated string thread_ids = 1;
+}
+
+message GetThreadByIdsResponse {
+    repeated Thread threads = 1;
+}
+
+message GetUserMediaRequest {
+    string user_id = 1;
+}
+
+message GetUserMediaResponse {
+    repeated ThreadMedia media = 1;
+}
+
+message GetTagRelatedThreadRequest{
+    string tag = 1;
+}
+
+message GetTagRelatedThreadResponse{
+    repeated string thread_ids = 1;
+}
+

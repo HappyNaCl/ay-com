@@ -1,0 +1,267 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/users";
+
+import "google/protobuf/timestamp.proto";
+
+service UserService {
+    rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+    rpc IsUsernameUnique(IsUsernameUniqueRequest) returns (IsUsernameUniqueResponse);
+    rpc GetJwtInfo(GetJwtInfoRequest) returns (GetJwtInfoResponse);
+    rpc GetMiniProfile(GetMiniProfileRequest) returns (GetMiniProfileResponse);
+    rpc GetMiniProfiles(GetMiniProfilesRequest) returns (GetMiniProfilesResponse);
+    rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
+    rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
+    rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+    rpc GetProfileByUsername(GetProfileByUsernameRequest) returns (GetProfileByUsernameResponse);
+    rpc IsUserExists(IsUserExistsRequest) returns (IsUserExistsResponse);
+    rpc GetTopFollowerAccount(GetTopFollowerAccountRequest) returns (GetTopFollowerAccountResponse);
+    rpc SearchUserProfile(SearchUserProfileRequest) returns (SearchUserProfileResponse);
+    rpc SearchUserFullProfile(SearchUserProfileRequest) returns (SearchUserProfileResponse);
+    rpc FollowUser(FollowUserRequest) returns (FollowUserResponse);
+    rpc UnfollowUser(UnfollowUserRequest) returns (UnfollowUserResponse);
+    rpc GetEmailByUsername(GetEmailByUsernameRequest) returns (GetEmailByUsernameResponse);
+    rpc UpdatePremiumStatus(UpdatePremiumStatusRequest) returns (UpdatePremiumStatusResponse);
+    rpc GetNewsletterSubscriber(GetNewsletterSubscriberRequest) returns (GetNewsletterSubscriberResponse);
+    rpc GetFollowingId(GetFollowingIdRequest) returns (GetFollowingIdResponse);
+    rpc GetUserPrivate(GetUserPrivateRequest) returns (GetUserPrivateResponse);
+    rpc UpdateUserPrivate(UpdateUserPrivateRequest) returns (UpdateUserPrivateResponse);
+}
+
+message GetFollowingIdRequest{
+    string user_id = 1;
+}
+
+message GetFollowingIdResponse{
+    repeated string ids = 1;
+}
+
+message GetNewsletterSubscriberRequest {}
+
+message GetNewsletterSubscriberResponse {
+    repeated string emails = 1;
+}
+
+enum Gender{
+    MALE = 0;
+    FEMALE = 1;
+}
+
+message UpdatePremiumStatusRequest {
+    string user_id = 1;
+}
+
+message UpdatePremiumStatusResponse {
+    string message = 1;
+}
+
+message FollowUserRequest {
+    string user_id = 1;
+    string target_id = 2;
+}
+
+message FollowUserResponse {
+    bool status = 1;
+}
+
+message UnfollowUserRequest {
+    string user_id = 1;
+    string target_id = 2;
+}
+message UnfollowUserResponse {
+    bool status = 1;
+}
+
+message SearchUserProfileRequest {
+    string query = 1;
+    int64 limit = 2;
+}
+
+message SearchUserProfileResponse {
+    repeated MiniProfile profiles = 1;
+}
+
+message GetTopFollowerAccountRequest {
+    int32 limit = 1;
+}
+
+message GetTopFollowerAccountResponse {
+    repeated MiniProfile profiles = 1;
+}
+
+message IsUserExistsRequest {
+   string username = 1;
+}
+
+message IsUserExistsResponse {
+    bool exists = 1;
+}
+
+message GetProfileByUsernameRequest {
+    string username = 1;
+}
+
+message GetProfileByUsernameResponse {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string avatar_url = 4 [json_name = "avatarUrl"];
+}
+
+
+message User {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+    Gender gender = 5;
+    google.protobuf.Timestamp date_of_birth = 6;
+    string avatar_url = 7;
+    string banner_url = 8;
+    string bio = 9;
+    google.protobuf.Timestamp created_at = 10;
+    google.protobuf.Timestamp updated_at = 11;
+    bool is_banned = 12;
+    bool is_deactivated = 13;
+    bool is_private = 14;
+    bool is_premium = 15;
+    bool is_verified = 16;
+    bool is_admin = 17;
+    bool subscribed_to_newsletter = 18;
+    string role = 19;
+}
+
+message CreateUserRequest {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+    string gender = 5;
+    string avatarUrl = 6;
+    string bannerUrl = 7;
+    int64 dateOfBirth = 8;
+}
+
+message CreateUserResponse {
+    string id = 1;
+    string email = 2;
+    string role = 3;
+    bool is_verified = 4;
+}
+
+message IsUsernameUniqueRequest {
+    string username = 1;
+}
+
+message IsUsernameUniqueResponse {
+    bool is_unique = 1;
+}
+
+message GetJwtInfoRequest {
+    string email = 1;
+}
+
+message GetJwtInfoResponse {
+    string id = 1;
+    string username = 2;
+    string role = 3;
+}
+
+message GetMiniProfileRequest {
+    string id = 1;
+}
+
+message GetMiniProfileResponse {
+    MiniProfile profile = 1;
+}
+
+message GetMiniProfilesRequest {
+    repeated string ids = 1;
+}
+message GetMiniProfilesResponse {
+    repeated MiniProfile profiles = 1;
+}
+
+message MiniProfile {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string avatar_url = 4 [json_name = "avatarUrl"];
+    string banner_url = 5 [json_name = "bannerUrl"];
+    bool is_verified = 6 [json_name = "isVerified"];
+    bool is_private = 7 [json_name = "isPrivate"];
+    string bio = 8;
+}
+
+message GetUserInfoRequest {
+    string id = 1;
+}
+message GetUserInfoResponse {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+}
+
+message GetProfileRequest {
+    string user_id = 1;
+    string target_id = 2;
+}
+
+message GetProfileResponse {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    int64 created_at = 4 [json_name = "createdAt"];
+    int64 dob = 5;
+    int64 follower_count = 6 [json_name = "followerCount"]; 
+    int64 following_count = 7 [json_name = "followingCount"];
+    string avatar_url = 8 [json_name = "avatarUrl"];
+    string banner_url = 9 [json_name = "bannerUrl"];
+    string bio = 10;
+    string email = 11;
+    bool is_private = 12 [json_name = "isPrivate"];
+    bool is_verified = 13 [json_name = "isVerified"];
+    bool is_following = 14 [json_name = "isFollowing"];
+}
+
+message UpdateUserRequest {
+    string id = 1;
+    string name = 2;
+    string username = 3;
+    string gender = 4;
+    string avatar_extension = 5;
+    string banner_extension = 6;    
+    bytes avatar = 7;
+    bytes banner = 8;
+    string avatar_content_type = 9;
+    string banner_content_type = 10;
+}
+
+message UpdateUserResponse {
+    string message = 1;
+    bool status = 2;
+}
+
+message GetEmailByUsernameRequest {
+    string username = 1;
+}
+message GetEmailByUsernameResponse {
+    string email = 1;
+}
+
+message GetUserPrivateRequest {
+    string user_id = 1;
+}
+message GetUserPrivateResponse {
+    bool is_private = 1;
+}
+
+message UpdateUserPrivateRequest {
+    string user_id = 1;
+    bool is_private = 2;
+}
+
+message UpdateUserPrivateResponse {
+    string message = 1;
+}

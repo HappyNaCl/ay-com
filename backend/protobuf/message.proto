@@ -1,0 +1,143 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/message";
+
+service MessageService {
+    rpc CreatePrivateChatroom(CreatePrivateChatroomRequest) returns (CreatePrivateChatroomResponse);
+    rpc CreateChatroom(CreateChatroomRequest) returns (CreateChatroomResponse);
+    rpc GetChatroomByUser(GetChatroomByUserRequest) returns (GetChatroomByUserResponse);
+    rpc RemoveParticipant(RemoveParticipantRequest) returns (RemoveParticipantResponse);
+    rpc AddParticipant(AddParticipantRequest) returns (AddParticipantResponse);
+    rpc CreateChat(CreateChatRequest) returns (CreateChatResponse);
+    rpc DeleteChat(DeleteChatRequest) returns (DeleteChatResponse);
+    rpc DeleteChatHistory(DeleteChatHistoryRequest) returns (DeleteChatHistoryResponse);
+    rpc UpdateChatHistory(UpdateChatHistoryRequest) returns (UpdateChatHistoryResponse);
+    rpc GetChatByChatroom(GetChatByChatroomRequest) returns (GetChatByChatroomResponse);
+    rpc SearchChatroom(SearchChatroomRequest) returns (SearchChatroomResponse);
+}
+
+message CreatePrivateChatroomRequest {
+    string username = 1;
+    string participant = 2;
+}
+
+message CreatePrivateChatroomResponse {
+    Chatroom chatroom = 1;
+}
+
+message CreateChatroomRequest {
+    string name = 1;
+    repeated string participantUsername = 2;
+}
+
+message CreateChatroomResponse {
+    Chatroom chatroom = 1;
+}
+
+message GetChatroomByUserRequest {
+    string username = 1;
+}
+
+message GetChatroomByUserResponse {
+    repeated Chatroom chatrooms = 1;
+}
+
+message RemoveParticipantRequest {
+    string chatroomId = 1;
+    string participantUsername = 2;
+}
+
+message RemoveParticipantResponse {
+    bool success = 1;
+}
+
+message AddParticipantRequest {
+    string chatroomId = 1;
+    string participantUsername = 2;
+}
+
+message AddParticipantResponse {
+    bool success = 1;
+}
+
+message CreateChatRequest {
+    Chat chat = 1;
+}
+
+message CreateChatResponse {
+    string chat_id = 1;
+}
+
+message GetChatByChatroomRequest {
+    string chatroomId = 1;
+    string username = 2;
+}
+
+message GetChatByChatroomResponse {
+    Chatroom chatroom = 1;
+    repeated Chat chats = 2;
+}
+
+message DeleteChatRequest {
+    string chatroomId = 1;
+    string chatId = 2;
+}
+
+message DeleteChatResponse {
+    bool success = 1;
+}
+
+message DeleteChatHistoryRequest {
+    string username = 1;
+    string chatroom_id = 2;
+}
+
+message DeleteChatHistoryResponse {
+    bool success = 1;
+}
+
+message UpdateChatHistoryRequest {
+    string username = 1;
+    string chatroom_id = 2;
+}
+
+message UpdateChatHistoryResponse {
+    bool success = 1;
+}
+
+message SearchChatroomRequest {
+    string query = 1;
+}
+
+message SearchChatroomResponse {
+    repeated Chatroom chatrooms = 1;
+}
+
+message Chat{
+    string id = 1;
+    string chatroom_id = 2;
+    string username = 3;
+    string content = 4;
+    repeated ChatMedia media = 5;
+    int64 createdAt = 6;
+}
+
+message ChatMedia {
+    string media_content_type = 1;
+    string media_extension = 2;
+    bytes media = 3;
+}
+
+message Chatroom {
+    string id = 1;
+    string name = 2;
+    string picture = 3;
+    repeated Chat chats = 4;
+    bool is_private = 5;
+    repeated Participants participants = 6;
+}
+
+message Participants {
+    string username = 1;
+    string chatroom_id = 2;
+}

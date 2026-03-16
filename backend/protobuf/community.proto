@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/community";
+
+service CommunityService {
+  rpc GetCommunities(GetCommunitiesRequest) returns (GetCommunitiesResponse);
+  rpc CreateCommunity(CreateCommunityRequest) returns (CreateCommunityResponse);
+  rpc GetCommunityById(GetCommunityByIdRequest) returns (GetCommunityByIdResponse);
+
+  rpc CreateCommunityCategory(CreateCommunityCategoryRequest) returns (CreateCommunityCategoryResponse);
+  rpc UpdateCommunityCategory(UpdateCommunityCategoryRequest) returns (UpdateCommunityCategoryResponse);
+  rpc DeleteCommunityCategory(DeleteCommunityCategoryRequest) returns (DeleteCommunityCategoryResponse);
+  rpc GetCommunityCategories(GetCommunityCategoriesRequest) returns (GetCommunityCategoriesResponse);
+}
+
+message Community {
+    string id = 1;
+    string name = 2;
+    string logoUrl = 3;
+    string description = 4;
+    string category = 5;
+    string bannerUrl = 6;
+    string rules = 7;
+    string category_id = 8;
+}
+
+message CommunityCategory {
+    string id = 1;
+    string name = 2;
+}
+
+message GetCommunityByIdRequest {
+  string id = 1;
+}
+message GetCommunityByIdResponse {
+  Community community = 1;
+}
+
+message CreateCommunityCategoryRequest {
+  string name = 1;
+}
+message CreateCommunityCategoryResponse {
+  string message = 1;
+}
+message UpdateCommunityCategoryRequest {
+  string id = 1;
+  string name = 2;
+}
+message UpdateCommunityCategoryResponse {
+  string message = 1;
+}
+message DeleteCommunityCategoryRequest {
+  string category_id = 1;
+}
+message DeleteCommunityCategoryResponse {
+  string message = 1;
+}
+message GetCommunityCategoriesRequest {}
+
+message GetCommunityCategoriesResponse {
+  repeated CommunityCategory categories = 1;
+}
+
+message CreateCommunityRequest {
+  Community community = 1;
+}
+message CreateCommunityResponse {
+  string message = 1;
+}
+
+message GetCommunitiesRequest {
+  optional string query = 1;
+  repeated string category = 2;
+  int64 limit = 3;
+  int64 page = 4;
+}
+message GetCommunitiesResponse {
+  repeated Community communities = 1;
+  int64 total_pages = 2;
+}

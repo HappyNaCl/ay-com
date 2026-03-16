@@ -1,0 +1,176 @@
+syntax = "proto3";
+
+option go_package = "github.com/HappyNaCl/services/common/genproto/interaction";
+
+service InteractionService {
+    rpc GetLikeCounts(GetLikeCountsRequest) returns (GetLikeCountsResponse);
+    rpc GetUserLikes(GetUserLikesRequest) returns (GetUserLikesResponse);
+    rpc LikeCheck(LikeCheckRequest) returns (LikeCheckResponse);
+    rpc LikeThread(LikeThreadRequest) returns (LikeThreadResponse);
+    rpc UnlikeThread(UnlikeThreadRequest) returns (UnlikeThreadResponse);
+    rpc GetSortedLikedThreads(GetSortedLikedThreadsRequest) returns (GetSortedLikedThreadsResponse);
+
+    rpc GetBookmarkCounts(GetBookmarkCountsRequest) returns (GetBookmarkCountsResponse);
+    rpc GetUserBookmarks(GetUserBookmarksRequest) returns (GetUserBookmarksResponse);
+    rpc BookmarkCheck(BookmarkCheckRequest) returns (BookmarkCheckResponse);
+    rpc BookmarkThread(BookmarkThreadRequest) returns (BookmarkThreadResponse);
+    rpc UnbookmarkThread(UnbookmarkThreadRequest) returns (UnbookmarkThreadResponse);
+
+    rpc GetRepostCounts(GetRepostCountsRequest) returns (GetRepostCountsResponse);
+    rpc GetUserReposts(GetUserRepostsRequest) returns (GetUserRepostsResponse);
+    rpc RepostCheck(RepostCheckRequest) returns (RepostCheckResponse);
+    rpc RepostThread(RepostThreadRequest) returns (RepostThreadResponse);
+    rpc UnrepostThread(UnrepostThreadRequest) returns (UnrepostThreadResponse);
+
+    rpc GetThreadStats(GetThreadStatsRequest) returns (GetThreadStatsResponse);
+    rpc GetRepostedThreads(GetRepostedThreadsRequest) returns (GetRepostedThreadsResponse);
+    rpc GetLikedThreads(GetLikedThreadsRequest) returns (GetLikedThreadsResponse);
+}
+
+message GetLikeCountsRequest {
+    repeated string thread_ids = 1;
+}
+
+message GetLikeCountsResponse {
+    map<string, int64> like_counts = 1;
+}
+
+message GetUserLikesRequest {
+    string user_id = 1;
+}
+message GetUserLikesResponse {
+    repeated string thread_ids = 1;
+}
+
+message LikeCheckRequest {
+    string user_id = 1;
+    repeated string thread_ids = 2;
+}
+message LikeCheckResponse {
+    map<string, bool> is_liked = 1;
+}
+
+message LikeThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message LikeThreadResponse {
+    int64 like_count = 1;
+}
+
+message UnlikeThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message UnlikeThreadResponse {
+    int64 like_count = 1;
+}
+
+message GetBookmarkCountsRequest {
+    repeated string thread_ids = 1;
+}
+message GetBookmarkCountsResponse {
+    map<string, int64> bookmark_counts = 1;
+}
+message GetUserBookmarksRequest {
+    string user_id = 1;
+}
+message GetUserBookmarksResponse {
+    repeated string thread_ids = 1;
+}
+message BookmarkCheckRequest {
+    string user_id = 1;
+    repeated string thread_ids = 2;
+}
+message BookmarkCheckResponse {
+    map<string, bool> is_bookmarked = 1;
+}
+message BookmarkThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message BookmarkThreadResponse {
+    int64 bookmark_count = 1;
+}
+message UnbookmarkThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message UnbookmarkThreadResponse {
+    int64 bookmark_count = 1;
+}
+
+message GetRepostCountsRequest {
+    repeated string thread_ids = 1;
+}
+message GetRepostCountsResponse {
+    map<string, int64> repost_counts = 1;
+}
+message GetUserRepostsRequest {
+    string user_id = 1;
+}
+message GetUserRepostsResponse {
+    repeated string thread_ids = 1;
+}
+message RepostCheckRequest {
+    string user_id = 1;
+    repeated string thread_ids = 2;
+}
+message RepostCheckResponse {
+    map<string, bool> is_reposted = 1;
+}
+message RepostThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message RepostThreadResponse {
+    int64 repost_count = 1;
+}
+message UnrepostThreadRequest {
+    string user_id = 1;
+    string thread_id = 2;
+}
+message UnrepostThreadResponse {
+    int64 repost_count = 1;
+}
+
+message GetThreadStatsRequest {
+    string user_id = 1;
+    repeated string thread_ids = 2;
+}
+
+message GetThreadStatsResponse {
+    map<string, ThreadStats> stats = 1;
+}
+
+message ThreadStats {
+    int64 like_count = 1;
+    int64 repost_count = 2;
+    bool is_reposted = 3;
+    bool is_liked = 4;
+    bool is_bookmarked = 5;
+}
+
+message GetRepostedThreadsRequest {
+    string user_id = 1;
+}
+
+message GetRepostedThreadsResponse {
+    repeated string thread_ids = 1;
+}
+
+message GetLikedThreadsRequest {
+    string user_id = 1;
+}
+
+message GetLikedThreadsResponse {
+    repeated string thread_ids = 1;
+}
+
+message GetSortedLikedThreadsRequest {
+    repeated string thread_ids = 1;
+}
+
+message GetSortedLikedThreadsResponse {
+    repeated string thread_ids = 1;
+}
